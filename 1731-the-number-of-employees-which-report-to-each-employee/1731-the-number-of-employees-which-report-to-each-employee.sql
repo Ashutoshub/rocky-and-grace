@@ -1,10 +1,7 @@
 # Write your MySQL query statement below
-SELECT mgr.employee_id,
-        mgr.name,
-        COUNT(sub.reports_to) AS reports_count,
-        ROUND(AVG(sub.age)) AS average_age
-FROM Employees mgr 
-JOIN Employees sub
-    ON mgr.employee_id = sub.reports_to
-GROUP BY mgr.employee_id , mgr.name
-ORDER BY mgr.employee_id;
+SELECT m.employee_id, m.name,COUNT(r.reports_to) AS reports_count,ROUND(AVG(r.age), 0)AS average_age
+FROM Employees AS m
+JOIN Employees AS r
+ON m.employee_id = r.reports_to
+GROUP BY m.employee_id, m.name
+ORDER BY m.employee_id ASC;
