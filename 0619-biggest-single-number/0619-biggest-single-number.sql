@@ -5,4 +5,4 @@ FROM (
     FROM MyNumbers
     GROUP BY num
     HAVING COUNT(num) = 1
-) AS Unique_num;
+) AS n;
